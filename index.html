@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitor NFs Shopee · WAP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --yellow-900: #1A1500;
+      --yellow-800: #2E2500;
+      --yellow-700: #4A3B00;
+      --yellow-600: #7A6100;
+      --yellow-500: #B8900A;
+      --yellow-400: #F0BB20;
+      --yellow-300: #F5CE55;
+      --yellow-100: #FDF0B0;
+      --yellow-50:  #FFFCE8;
+
+      --black-950: #0A0A0A;
+      --black-900: #111111;
+      --black-800: #1A1A1A;
+      --black-700: #222222;
+      --black-600: #2E2E2E;
+      --black-500: #3D3D3D;
+      --black-400: #555555;
+      --black-300: #777777;
+      --black-200: #AAAAAA;
+      --black-100: #CCCCCC;
+      --black-50:  #F0F0F0;
+      --white:     #FFFFFF;
+
+      --blue-50:   #EFF6FF;
+      --blue-400:  #60A5FA;
+      --blue-600:  #2563EB;
+      --purple-50: #F5F3FF;
+      --purple-600:#7C3AED;
+      --amber-50:  #FFFBEB;
+      --amber-600: #D97706;
+      --red-50:    #FEF2F2;
+      --red-400:   #F87171;
+      --red-600:   #DC2626;
+      --green-50:  #F0FDF4;
+      --green-400: #4ADE80;
+      --green-600: #16A34A;
+      --green-700: #15803D;
+
+      --bg:        #F5F5F0;
+      --surface:   var(--white);
+      --surface2:  #F0EFE8;
+      --border:    #E0DFD8;
+      --border-md: #C8C7C0;
+      --text:      var(--black-900);
+      --muted:     var(--black-400);
+      --subtle:    var(--black-300);
+
+      --brand:     var(--yellow-400);
+      --brand-dark: var(--yellow-700);
+      --brand-text: var(--yellow-800);
+
+      --font: 'Inter', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', 'Fira Code', monospace;
+      --r-sm: 6px;
+      --r-md: 10px;
+      --r-lg: 14px;
+      --r-xl: 18px;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .layout { display: flex; min-height: 100vh; }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      width: 220px; flex-shrink: 0;
+      background: var(--black-950);
+      display: flex; flex-direction: column;
+      position: fixed; top: 0; left: 0; bottom: 0;
+      z-index: 10;
+      border-right: 1px solid var(--black-700);
+    }
+    .sidebar-brand {
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid var(--black-700);
+    }
+    .brand-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+    .brand-icon {
+      width: 34px; height: 34px;
+      background: var(--yellow-400);
+      border-radius: var(--r-sm);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-icon i { font-size: 18px; color: var(--black-900); }
+    .brand-name { font-size: 15px; font-weight: 600; color: #fff; line-height: 1.2; }
+    .brand-sub  { font-size: 10px; color: var(--yellow-400); letter-spacing: 0.06em; text-transform: uppercase; }
+
+    .sidebar-nav { padding: 16px 10px; flex: 1; }
+    .nav-section { font-size: 10px; font-weight: 600; color: var(--yellow-400); letter-spacing: 0.1em; text-transform: uppercase; padding: 0 10px; margin: 12px 0 6px; }
+    .nav-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 10px; border-radius: var(--r-sm);
+      color: rgba(255,255,255,0.55); font-size: 13px; font-weight: 500;
+      cursor: pointer; transition: all 0.15s; text-decoration: none;
+      margin-bottom: 2px;
+    }
+    .nav-item:hover { background: rgba(240,187,32,0.12); color: var(--yellow-300); }
+    .nav-item.active { background: rgba(240,187,32,0.15); color: var(--yellow-300); border-left: 2px solid var(--yellow-400); padding-left: 8px; }
+    .nav-item i { font-size: 16px; width: 20px; text-align: center; }
+
+    .sidebar-footer {
+      padding: 14px 18px;
+      border-top: 1px solid var(--black-700);
+      font-size: 11px; color: var(--black-400);
+      line-height: 1.6;
+    }
+    .sidebar-footer strong { color: var(--yellow-400); font-weight: 500; }
+
+    /* ── Main ── */
+    .main { margin-left: 220px; flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
+
+    /* ── Topbar ── */
+    .topbar {
+      background: var(--black-900);
+      border-bottom: 2px solid var(--yellow-400);
+      padding: 0 28px;
+      height: 60px;
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 5;
+    }
+    .topbar-title { font-size: 15px; font-weight: 600; color: #fff; display: flex; align-items: center; gap: 8px; }
+    .topbar-title i { color: var(--yellow-400); }
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
+    .shopee-badge {
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(238,77,45,0.12); color: #FF6B4A;
+      border: 1px solid rgba(238,77,45,0.3);
+      font-size: 12px; font-weight: 600;
+      padding: 4px 12px; border-radius: 99px;
+      letter-spacing: 0.03em;
+    }
+    .shopee-dot { width: 7px; height: 7px; background: #EE4D2D; border-radius: 50%; }
+
+    /* ── Content ── */
+    .content { padding: 24px 28px; flex: 1; }
+
+    /* ── Filtros ── */
+    .filter-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 18px 22px;
+      margin-bottom: 20px;
+      display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap;
+      border-top: 3px solid var(--yellow-400);
+    }
+    .fgroup { display: flex; flex-direction: column; gap: 5px; }
+    .fgroup label { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .fgroup input[type="date"] {
+      height: 38px; padding: 0 12px;
+      border: 1px solid var(--border-md);
+      border-radius: var(--r-sm);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font); font-size: 13px; width: 158px;
+      outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+      cursor: pointer;
+    }
+    .fgroup input[type="date"]:focus { border-color: var(--yellow-500); box-shadow: 0 0 0 3px rgba(240,187,32,0.15); }
+
+    .filter-divider { width: 1px; height: 38px; background: var(--border); margin: 0 4px; align-self: flex-end; }
+
+    .btn {
+      height: 38px; padding: 0 18px;
+      border: 1px solid var(--border-md);
+      border-radius: var(--r-sm);
+      background: var(--surface); color: var(--text);
+      font-family: var(--font); font-size: 13px; font-weight: 500;
+      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 7px;
+      transition: all 0.12s; white-space: nowrap;
+    }
+    .btn:hover { background: var(--surface2); border-color: var(--border-md); }
+    .btn:active { transform: scale(0.985); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none !important; }
+
+    .btn-primary {
+      background: var(--yellow-400); color: var(--black-900);
+      border-color: var(--yellow-400);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(240,187,32,0.35);
+    }
+    .btn-primary:hover { background: var(--yellow-300); border-color: var(--yellow-300); }
+
+    .btn-export {
+      background: var(--surface); color: var(--yellow-700);
+      border-color: var(--yellow-100);
+    }
+    .btn-export:hover { background: var(--yellow-50); border-color: var(--yellow-400); }
+
+    .btn-ghost { border-color: transparent; color: var(--muted); }
+    .btn-ghost:hover { background: var(--surface2); border-color: var(--border); color: var(--text); }
+    .btn-sq { width: 38px; padding: 0; justify-content: center; }
+
+    /* ── Stats ── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 16px 18px;
+      position: relative; overflow: hidden;
+    }
+    .stat-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--yellow-400);
+      border-radius: var(--r-lg) var(--r-lg) 0 0;
+    }
+    .stat-card.accent-blue::before  { background: var(--blue-600); }
+    .stat-card.accent-purple::before { background: var(--purple-600); }
+    .stat-card.accent-amber::before { background: var(--amber-600); }
+    .stat-card.accent-red::before   { background: var(--red-600); }
+    .stat-card.accent-green::before { background: var(--green-600); }
+
+    .stat-icon {
+      width: 32px; height: 32px;
+      border-radius: var(--r-sm);
+      background: var(--yellow-50);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 10px;
+    }
+    .stat-icon i { font-size: 16px; color: var(--yellow-700); }
+    .stat-icon.blue   { background: var(--blue-50); }
+    .stat-icon.blue i { color: var(--blue-600); }
+    .stat-icon.purple   { background: var(--purple-50); }
+    .stat-icon.purple i { color: var(--purple-600); }
+    .stat-icon.amber   { background: var(--amber-50); }
+    .stat-icon.amber i { color: var(--amber-600); }
+    .stat-icon.red   { background: var(--red-50); }
+    .stat-icon.red i { color: var(--red-600); }
+    .stat-icon.green   { background: var(--green-50); }
+    .stat-icon.green i { color: var(--green-700); }
+
+    .stat-val { font-size: 28px; font-weight: 600; color: var(--text); line-height: 1; }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    /* ── Progresso ── */
+    .progress-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+    .progress-wrap.hidden { display: none; }
+    .progress-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .progress-header i { font-size: 14px; color: var(--yellow-500); }
+    .progress-msg { font-size: 13px; color: var(--muted); }
+    .progress-track { height: 5px; background: var(--border); border-radius: 99px; overflow: hidden; }
+    .progress-fill  { height: 100%; background: linear-gradient(90deg, var(--yellow-500), var(--yellow-300)); border-radius: 99px; transition: width 0.3s ease; }
+
+    /* ── Erro ── */
+    .err-box {
+      background: var(--red-50); border: 1px solid #FECACA;
+      border-radius: var(--r-md);
+      padding: 12px 16px; font-size: 13px; color: var(--red-600);
+      margin-bottom: 16px;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .err-box.hidden { display: none !important; }
+    .err-box i { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+    /* ── Tabela ── */
+    .table-container {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+    }
+    .table-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px;
+      background: var(--black-900);
+    }
+    .table-title { font-size: 14px; font-weight: 600; color: #fff; display: flex; align-items: center; gap: 8px; }
+    .table-title i { color: var(--yellow-400); }
+    .table-count {
+      background: rgba(240,187,32,0.2); color: var(--yellow-400);
+      border: 1px solid rgba(240,187,32,0.3);
+      font-size: 12px; font-weight: 600;
+      padding: 2px 10px; border-radius: 99px;
+    }
+    .table-sort-hint { font-size: 12px; color: rgba(255,255,255,0.35); }
+
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 820px; }
+
+    thead tr { background: #FAFAF8; }
+    thead th {
+      padding: 10px 16px;
+      text-align: left;
+      font-size: 11px; font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.07em;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.1s;
+    }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--yellow-50); }
+
+    /* Row sem NF: fundo levemente diferente */
+    tbody tr.row-sem-nf { background: #FAFAFA; }
+    tbody tr.row-sem-nf:hover { background: #FFF8E0; }
+
+    tbody td {
+      padding: 12px 16px;
+      color: var(--text);
+      vertical-align: middle;
+    }
+
+    .mono { font-family: var(--mono); font-size: 12px; }
+
+    /* ── Badges conta ── */
+    .acc-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11px; font-weight: 700;
+      padding: 3px 10px; border-radius: var(--r-sm);
+      letter-spacing: 0.04em;
+    }
+    .acc-wap  { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+    .acc-waaw { background: #F5F3FF; color: #6D28D9; border: 1px solid #DDD6FE; }
+    .acc-dot  { width: 6px; height: 6px; border-radius: 50%; }
+    .acc-wap  .acc-dot  { background: #2563EB; }
+    .acc-waaw .acc-dot  { background: #7C3AED; }
+
+    /* ── Pills NF status ── */
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11px; font-weight: 500;
+      padding: 3px 10px; border-radius: 99px; white-space: nowrap;
+    }
+    .pill-dot { width: 5px; height: 5px; border-radius: 50%; }
+    .pill-ok     { background: #F0FDF4; color: #15803D; border: 1px solid #BBF7D0; }
+    .pill-ok     .pill-dot { background: #22C55E; }
+    .pill-pend   { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
+    .pill-pend   .pill-dot { background: #F59E0B; }
+    .pill-none   { background: #F5F5F5; color: #777; border: 1px solid #E0E0E0; }
+    .pill-none   .pill-dot { background: #AAAAAA; }
+
+    /* ── NF destaque ── */
+    .nf-num {
+      font-family: var(--mono);
+      font-size: 13px; font-weight: 600;
+      color: var(--yellow-800);
+      background: var(--yellow-50);
+      border: 1px solid var(--yellow-100);
+      padding: 2px 10px; border-radius: var(--r-sm);
+      display: inline-block; letter-spacing: 0.02em;
+    }
+    .nf-pending {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--black-300);
+      font-style: italic;
+    }
+
+    /* Data + hora */
+    .dt-cell { line-height: 1.3; }
+    .dt-date { font-size: 13px; font-weight: 500; color: var(--text); }
+    .dt-time { font-size: 11px; color: var(--subtle); }
+
+    /* Chave de acesso */
+    .key-cell {
+      font-family: var(--mono); font-size: 11px; color: var(--subtle);
+      max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      cursor: default;
+    }
+
+    /* ── Empty/Loading ── */
+    .state-row td {
+      text-align: center; padding: 60px 20px;
+      color: var(--subtle); font-size: 14px;
+    }
+    .state-icon {
+      width: 48px; height: 48px;
+      background: var(--surface2);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 14px;
+    }
+    .state-icon i { font-size: 22px; color: var(--subtle); }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spin { animation: spin 0.85s linear infinite; display: inline-block; }
+
+    /* ── Footer ── */
+    .page-footer {
+      padding: 16px 28px;
+      border-top: 1px solid var(--border);
+      background: var(--black-900);
+      font-size: 11px; color: rgba(255,255,255,0.35);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .page-footer span { color: rgba(255,255,255,0.35); }
+    .page-footer .footer-brand { color: var(--yellow-400); font-weight: 600; }
+  </style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <a class="brand-logo" href="#">
+        <div class="brand-icon"><i class="ti ti-building-factory-2" aria-hidden="true"></i></div>
+        <div>
+          <div class="brand-name">WAP</div>
+          <div class="brand-sub">Indústria</div>
+        </div>
+      </a>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section">Monitor</div>
+      <a class="nav-item active" href="#">
+        <i class="ti ti-file-invoice" aria-hidden="true"></i>
+        NFs Shopee
+      </a>
+      <div class="nav-section" style="margin-top:20px">Exportar</div>
+      <a class="nav-item" href="#" onclick="exportCsv(); return false;">
+        <i class="ti ti-table-export" aria-hidden="true"></i>
+        Exportar CSV
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div>WAP · v1.0</div>
+      <div style="margin-top:4px">Dev <strong>Marcel Ambrosio</strong></div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="main">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-title">
+        <i class="ti ti-file-invoice" aria-hidden="true"></i>
+        Monitor de Notas Fiscais
+      </div>
+      <div class="topbar-right">
+        <div class="shopee-badge">
+          <div class="shopee-dot"></div>
+          Shopee
+        </div>
+        <button class="btn btn-export" id="btnCsv" onclick="exportCsv()" disabled>
+          <i class="ti ti-download" aria-hidden="true"></i>
+          Exportar CSV
+        </button>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <div class="content">
+
+      <!-- Filtros -->
+      <div class="filter-panel">
+        <div class="fgroup">
+          <label for="dtInicio">Data início</label>
+          <input type="date" id="dtInicio" />
+        </div>
+        <div class="fgroup">
+          <label for="dtFim">Data fim</label>
+          <input type="date" id="dtFim" />
+        </div>
+        <button class="btn btn-primary" id="btnBuscar" onclick="buscar()">
+          <i class="ti ti-search" aria-hidden="true"></i>
+          Buscar
+        </button>
+        <div class="filter-divider"></div>
+        <button class="btn btn-ghost btn-sq" onclick="limpar()" title="Limpar resultados" aria-label="Limpar">
+          <i class="ti ti-refresh" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Erro -->
+      <div class="err-box hidden" id="errBox">
+        <i class="ti ti-alert-triangle" aria-hidden="true"></i>
+        <span id="errMsg"></span>
+      </div>
+
+      <!-- Progresso -->
+      <div class="progress-wrap hidden" id="progressWrap">
+        <div class="progress-header">
+          <i class="ti ti-loader-2 spin" aria-hidden="true"></i>
+          <span class="progress-msg" id="progressMsg">Aguardando...</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid" id="statsRow" style="display:none">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="ti ti-shopping-bag" aria-hidden="true"></i></div>
+          <div class="stat-val" id="sTotBuscados">0</div>
+          <div class="stat-label">Pedidos Shopee no período</div>
+        </div>
+        <div class="stat-card accent-green">
+          <div class="stat-icon green"><i class="ti ti-file-check" aria-hidden="true"></i></div>
+          <div class="stat-val" id="sTot">0</div>
+          <div class="stat-label">Com NF emitida</div>
+        </div>
+        <div class="stat-card accent-blue">
+          <div class="stat-icon blue"><i class="ti ti-building-store" aria-hidden="true"></i></div>
+          <div class="stat-val" id="sWap">0</div>
+          <div class="stat-label">Conta WAP</div>
+        </div>
+        <div class="stat-card accent-purple">
+          <div class="stat-icon purple"><i class="ti ti-building-store" aria-hidden="true"></i></div>
+          <div class="stat-val" id="sWaaw">0</div>
+          <div class="stat-label">Conta WAAW</div>
+        </div>
+        <div class="stat-card accent-amber">
+          <div class="stat-icon amber"><i class="ti ti-clock-pause" aria-hidden="true"></i></div>
+          <div class="stat-val" id="sSemNf">0</div>
+          <div class="stat-label">Sem NF no período</div>
+        </div>
+      </div>
+
+      <!-- Tabela -->
+      <div class="table-container">
+        <div class="table-header">
+          <div class="table-title">
+            <i class="ti ti-list-details" aria-hidden="true"></i>
+            Pedidos Shopee
+            <span class="table-count" id="tableCount">0</span>
+          </div>
+          <div class="table-sort-hint">Ordenado por data da NF (mais recente primeiro)</div>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:90px">Empresa</th>
+                <th style="width:120px">ID AnyMarket</th>
+                <th style="width:170px">Nº Marketplace</th>
+                <th style="width:140px">NF</th>
+                <th style="width:60px">Série</th>
+                <th style="width:160px">Data da NF</th>
+                <th>Chave de acesso</th>
+              </tr>
+            </thead>
+            <tbody id="tbody">
+              <tr class="state-row">
+                <td colspan="7">
+                  <div class="state-icon"><i class="ti ti-calendar-search" aria-hidden="true"></i></div>
+                  Selecione um período e clique em <strong>Buscar</strong>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+
+    <footer class="page-footer">
+      <span><span class="footer-brand">WAP</span> Indústria · Monitor de NFs Shopee</span>
+      <span>NF padronizada em 7 dígitos · Dados via AnyMarket + ERP WAP</span>
+    </footer>
+  </div>
+</div>
+
+<script>
+  const CONFIG = {
+    ANY_TOKEN_WAP:  'QUVBRkQzMThDNzlBNzg5QzUwQkU4MkVFMUNGQzE1REM=.k5bJD5SOphdY26gtHWNEXSiVMnLxTdQv636FQOFBui8zAj1Q3PEBBRHCLkhedrvbNMAVPbGsooO6ND1EEdCDzg==',
+    ANY_TOKEN_WAAW: 'QUI1MEUyQjNDQUU4OTgzRkU3REI4QTc0OEMyMzg0QzU=.wWSHIjqZ/JQ0fz4M6qWG1T3Oiv60H51t7dfuAEAFrPZuYb0MjREJbdnRZG4ukH8g4vrKzG/MQrdTA92Epxs/lw==',
+    ERP_AUTH:       'Basic bWFtYnJvc2lvOmdpZ2FudGUwMQ==',
+    BASE_ANY:       'https://api.anymarket.com.br/v2/orders',
+    BASE_ERP:       'https://erp.wap.ind.br/api/vtex/v1/nf-envia-xml',
+    STATUS_IGNORADOS: new Set(['pending','cancelled','canceled','invoiced']),
+    ESTABELECIMENTO: '301',
+  };
+
+  let allRows = [];
+  let totalBuscados = 0;
+
+  (function() {
+    const fim = new Date(), ini = new Date();
+    ini.setDate(ini.getDate() - 7);
+    document.getElementById('dtInicio').value = ini.toISOString().slice(0,10);
+    document.getElementById('dtFim').value    = fim.toISOString().slice(0,10);
+  })();
+
+  function showErr(msg) {
+    document.getElementById('errMsg').textContent = msg;
+    document.getElementById('errBox').classList.remove('hidden');
+  }
+  function hideErr()  { document.getElementById('errBox').classList.add('hidden'); }
+
+  function setProgress(msg, pct) {
+    document.getElementById('progressWrap').classList.remove('hidden');
+    document.getElementById('progressMsg').textContent = msg;
+    document.getElementById('progressFill').style.width = Math.min(pct,100) + '%';
+  }
+  function hideProgress() { document.getElementById('progressWrap').classList.add('hidden'); }
+
+  function setBusy(busy) {
+    const b = document.getElementById('btnBuscar');
+    b.disabled = busy;
+    b.innerHTML = busy
+      ? '<i class="ti ti-loader-2 spin" aria-hidden="true"></i> Buscando...'
+      : '<i class="ti ti-search" aria-hidden="true"></i> Buscar';
+  }
+
+  function padNF(num) {
+    return num ? String(num).replace(/\D/g,'').padStart(7,'0') : '';
+  }
+
+  function fmtDatetime(iso) {
+    if (!iso) return { date:'—', time:'' };
+    try {
+      const d = new Date(iso);
+      const date = d.toLocaleDateString('pt-BR', { day:'2-digit', month:'2-digit', year:'2-digit' });
+      const time = 'às ' + d.toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' });
+      return { date, time };
+    } catch { return { date: iso, time: '' }; }
+  }
+
+  function fmtDateFlat(iso) {
+    if (!iso) return '';
+    try {
+      const d = new Date(iso);
+      return d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    } catch { return iso; }
+  }
+
+  function nfPill(hasNf) {
+    if (hasNf) return `<span class="pill pill-ok"><span class="pill-dot"></span>Emitida</span>`;
+    return `<span class="pill pill-pend"><span class="pill-dot"></span>Pendente</span>`;
+  }
+
+  function esc(v) { return '"' + String(v||'').replace(/"/g,'""') + '"'; }
+
+  /* ── RENDER ── */
+  function renderTable(rows) {
+    const tb = document.getElementById('tbody');
+    const total = rows.length;
+    document.getElementById('tableCount').textContent = total;
+
+    if (!total) {
+      tb.innerHTML = `<tr class="state-row"><td colspan="7">
+        <div class="state-icon"><i class="ti ti-inbox-off" aria-hidden="true"></i></div>
+        Nenhum pedido Shopee encontrado no período.
+      </td></tr>`;
+      updateStats(rows); return;
+    }
+
+    /* Ordena: com NF primeiro (por data desc), depois sem NF (por id desc) */
+    const comNf  = rows.filter(r => r._nrNf).sort((a,b) => (b._nfDate||'').localeCompare(a._nfDate||''));
+    const semNf  = rows.filter(r => !r._nrNf).sort((a,b) => String(b.id).localeCompare(String(a.id)));
+    const sorted = [...comNf, ...semNf];
+
+    tb.innerHTML = sorted.map(r => {
+      const dt = fmtDatetime(r._nfDate);
+      const hasNf = !!r._nrNf;
+      const conta = r._conta === 'WAP'
+        ? `<span class="acc-badge acc-wap"><span class="acc-dot"></span>WAP</span>`
+        : `<span class="acc-badge acc-waaw"><span class="acc-dot"></span>WAAW</span>`;
+      const keyFull = r._accessKey || '';
+      const keyShow = keyFull ? keyFull.slice(0,22)+'…' : '—';
+
+      const nfCell = hasNf
+        ? `<span class="nf-num">${r._nrNf}</span>`
+        : `<span class="nf-pending">Sem NF</span>`;
+
+      const serieCell = r._serie || (hasNf ? '—' : '');
+      const dtCell = hasNf
+        ? `<div class="dt-cell"><div class="dt-date">${dt.date}</div><div class="dt-time">${dt.time}</div></div>`
+        : `<span style="color:#bbb;font-size:12px">—</span>`;
+      const keyCell = hasNf
+        ? `<span class="key-cell" title="${keyFull}">${keyShow}</span>`
+        : `<span style="color:#bbb;font-size:12px">—</span>`;
+
+      return `<tr class="${hasNf ? '' : 'row-sem-nf'}">
+        <td>${conta}</td>
+        <td class="mono">${r.id||'—'}</td>
+        <td class="mono" style="font-size:12px">${r.marketPlaceNumber||'—'}</td>
+        <td>${nfCell}</td>
+        <td class="mono" style="text-align:center">${serieCell||'—'}</td>
+        <td>${dtCell}</td>
+        <td>${keyCell}</td>
+      </tr>`;
+    }).join('');
+
+    updateStats(rows);
+  }
+
+  function updateStats(rows) {
+    const comNf = rows.filter(r => r._nrNf);
+    document.getElementById('statsRow').style.display = 'grid';
+    document.getElementById('sTotBuscados').textContent = totalBuscados;
+    document.getElementById('sTot').textContent         = comNf.length;
+    document.getElementById('sWap').textContent         = comNf.filter(r=>r._conta==='WAP').length;
+    document.getElementById('sWaaw').textContent        = comNf.filter(r=>r._conta==='WAAW').length;
+    document.getElementById('sSemNf').textContent       = rows.filter(r=>!r._nrNf).length;
+    document.getElementById('tableCount').textContent   = rows.length;
+  }
+
+  function setLoading(msg) {
+    document.getElementById('tbody').innerHTML = `<tr class="state-row"><td colspan="7">
+      <div class="state-icon"><i class="ti ti-loader-2 spin" aria-hidden="true" style="font-size:22px"></i></div>
+      ${msg}
+    </td></tr>`;
+  }
+
+  /* ── API ANYMARKET ── */
+  async function fetchAnyOrders(dtI, dtF, token, conta, onProgress) {
+    const after  = dtI + 'T00:00:00.000Z';
+    const before = dtF + 'T23:59:59.999Z';
+    const limit  = 100;
+    let offset = 0, total = null;
+    const seenIds = new Set(), pedidos = [];
+
+    while (true) {
+      const url = `${CONFIG.BASE_ANY}?createdAfter=${encodeURIComponent(after)}&createdBefore=${encodeURIComponent(before)}&limit=${limit}&offset=${offset}`;
+      const resp = await fetch(url, { headers: { 'gumgaToken': token, 'Content-Type': 'application/json' } });
+      if (!resp.ok) { console.warn(`[${conta}] HTTP ${resp.status} offset=${offset}`); break; }
+
+      const data    = await resp.json();
+      const content = data.content || [];
+      if (total === null) total = (data.page||{}).totalElements || 0;
+      if (!content.length) break;
+
+      for (const p of content) {
+        if (!seenIds.has(p.id)) { seenIds.add(p.id); pedidos.push(p); }
+      }
+      if (onProgress) onProgress(pedidos.length, total);
+      if (total > 0 && pedidos.length >= total) break;
+      if (content.length < limit) break;
+      offset += limit;
+    }
+
+    return pedidos
+      .filter(p => !CONFIG.STATUS_IGNORADOS.has((p.status||'').toLowerCase()))
+      .filter(p => (p.marketPlace||'').toUpperCase() === 'SHOPEE')
+      .map(p => {
+        const inv = p.invoice || null;
+        return { ...p, _conta: conta,
+          _nrNf:      inv ? padNF(inv.number)  : '',
+          _serie:     inv ? (inv.series||'')   : '',
+          _nfDate:    inv ? (inv.date||'')     : '',
+          _accessKey: inv ? (inv.accessKey||'') : '',
+        };
+      });
+  }
+
+  /* ── API ERP ── */
+  async function fetchNFErp(nrPedcli) {
+    try {
+      const resp = await fetch(CONFIG.BASE_ERP, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': CONFIG.ERP_AUTH },
+        body: JSON.stringify({ 'nr-pedcli': String(nrPedcli) }),
+      });
+      if (!resp.ok) return null;
+      const data = await resp.json();
+      const obj  = Array.isArray(data) ? data[0] : (data.data||data);
+      const nrNf = obj?.['nr-nota-fis'] || '';
+      if (!nrNf) return null;
+      return { codEstabel: obj?.['cod-estabel']||'', serie: obj?.['serie']||'', nrNf: padNF(nrNf) };
+    } catch { return null; }
+  }
+
+  /* ── BUSCAR ── */
+  async function buscar() {
+    hideErr();
+    const dtI = document.getElementById('dtInicio').value;
+    const dtF = document.getElementById('dtFim').value;
+    if (!dtI||!dtF)  { showErr('Informe as datas de início e fim.'); return; }
+    if (dtI > dtF)   { showErr('A data de início não pode ser maior que a data fim.'); return; }
+
+    setBusy(true);
+    document.getElementById('btnCsv').disabled = true;
+    document.getElementById('statsRow').style.display = 'none';
+    allRows = []; totalBuscados = 0;
+
+    setLoading('Conectando ao AnyMarket...');
+    setProgress('Iniciando busca...', 3);
+
+    let wap = [], waaw = [];
+    try {
+      let wapP=0, waawP=0, wapT=1, waawT=1;
+      const upd = () => {
+        const pct = Math.round(((wapP+waawP)/(wapT+waawT))*45)+3;
+        setProgress(`Buscando pedidos... WAP ${wapP}/${wapT} · WAAW ${waawP}/${waawT}`, pct);
+      };
+      [wap, waaw] = await Promise.all([
+        fetchAnyOrders(dtI,dtF,CONFIG.ANY_TOKEN_WAP,'WAP',(d,t)=>{ wapP=d; wapT=t||1; upd(); }),
+        fetchAnyOrders(dtI,dtF,CONFIG.ANY_TOKEN_WAAW,'WAAW',(d,t)=>{ waawP=d; waawT=t||1; upd(); }),
+      ]);
+    } catch(e) {
+      showErr('Erro ao buscar pedidos no AnyMarket: '+e.message);
+      setBusy(false); hideProgress(); renderTable([]); return;
+    }
+
+    const todos = [...wap, ...waaw];
+    totalBuscados = todos.length;
+
+    if (!todos.length) { hideProgress(); renderTable([]); setBusy(false); return; }
+
+    const comNfAny = todos.filter(p => p._nrNf);
+    const semNfAny = todos.filter(p => !p._nrNf);
+
+    setProgress(`${comNfAny.length} com NF no AnyMarket · consultando ERP para ${semNfAny.length} restantes...`, 52);
+    setLoading(`Cruzando com ERP para ${semNfAny.length} pedidos sem NF no AnyMarket...`);
+
+    let erpOk = [];
+    const semNfDepoisErp = [];
+
+    if (semNfAny.length > 0) {
+      const batchSize = 10;
+      for (let i = 0; i < semNfAny.length; i += batchSize) {
+        const lote = semNfAny.slice(i, i+batchSize);
+        const res  = await Promise.allSettled(lote.map(p => fetchNFErp(p.id)));
+        for (let j = 0; j < lote.length; j++) {
+          const r = res[j];
+          if (r.status==='fulfilled' && r.value) {
+            erpOk.push({ ...lote[j], _nrNf: r.value.nrNf, _serie: r.value.serie||lote[j]._serie });
+          } else {
+            semNfDepoisErp.push(lote[j]);
+          }
+        }
+        const done = Math.min(i+batchSize, semNfAny.length);
+        setProgress(`ERP: ${done}/${semNfAny.length} consultados...`, 52+Math.round((done/semNfAny.length)*43));
+      }
+    }
+
+    /* allRows = todos com NF + todos sem NF (visível na tela) */
+    allRows = [...comNfAny, ...erpOk, ...semNfDepoisErp];
+
+    setProgress('Concluído!', 100);
+    setTimeout(hideProgress, 700);
+
+    renderTable(allRows);
+
+    const comNf = allRows.filter(r => r._nrNf);
+    document.getElementById('btnCsv').disabled = comNf.length === 0;
+    setBusy(false);
+  }
+
+  /* ── LIMPAR ── */
+  function limpar() {
+    allRows = []; totalBuscados = 0;
+    hideErr(); hideProgress();
+    document.getElementById('statsRow').style.display = 'none';
+    document.getElementById('btnCsv').disabled = true;
+    document.getElementById('tableCount').textContent = '0';
+    document.getElementById('tbody').innerHTML = `<tr class="state-row"><td colspan="7">
+      <div class="state-icon"><i class="ti ti-calendar-search" aria-hidden="true"></i></div>
+      Selecione um período e clique em <strong>Buscar</strong>
+    </td></tr>`;
+  }
+
+  /* ── EXPORTAR CSV (somente pedidos COM NF) ── */
+  function exportCsv() {
+    const comNf = allRows.filter(r => r._nrNf);
+    if (!comNf.length) return;
+
+    const SEP = ';';
+    const cols = ['Empresa','ID AnyMarket','Nº Marketplace','Estabelecimento','Série','Nº NF','Data NF','Chave de Acesso'];
+
+    function escSemi(v) { return '"' + String(v||'').replace(/"/g,'""') + '"'; }
+
+    const linhas = comNf.map(r => [
+      r._conta === 'WAP' ? 'WAP Indústria' : 'WAAW',
+      r.id,
+      r.marketPlaceNumber,
+      CONFIG.ESTABELECIMENTO,
+      r._serie,
+      r._nrNf,
+      fmtDateFlat(r._nfDate),
+      r._accessKey,
+    ].map(escSemi).join(SEP));
+
+    const csv  = [cols.map(escSemi).join(SEP), ...linhas].join('\r\n');
+    const blob = new Blob(['\uFEFF'+csv], { type:'text/csv;charset=utf-8' });
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    a.href     = url;
+    a.download = `nfs_shopee_${document.getElementById('dtInicio').value}_a_${document.getElementById('dtFim').value}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+</script>
+</body>
+</html>
